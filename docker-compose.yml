@@ -1,0 +1,15 @@
+services:
+  netguard-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: netguard-ai
+    ports:
+      - "3080:3080"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3080"
+      LOG_LEVEL: "info"
+      CORRELATION_WINDOW_SECONDS: "300"
+      REQUIRE_HUMAN_APPROVAL: "true"
+    restart: unless-stopped
